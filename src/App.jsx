@@ -9,26 +9,18 @@ const projects = [
     tag: "Running Full-Stack Project",
     description:
       "Building a live React/Vite business website for a prefab and structural services company with lead capture, quote inquiry flow, analytics setup, Google Sheets logging, and email alert delivery.",
-    stack: [
-      "React",
-      "Vite",
-      "Google Apps Script",
-      "Google Sheets",
-      "Lead Automation",
-    ],
-    links: [
-      { label: "GitHub", href: "https://github.com/AkshayDuggirala12/ELYON" },
-    ],
+    stack: ["React", "Vite", "Google Apps Script", "Google Sheets", "Automations"],
+    links: [{ label: "GitHub", href: "https://github.com/AkshayDuggirala12/ELYON" }],
   },
   {
     title: "2D AI Plan Generator",
     tag: "Own Project",
     description:
       "Built a FastAPI backend and Android app for vastu-aware 2D floor planning, with generated SVG previews, DXF export support, JSON responses, and mobile result rendering through WebView.",
-    stack: ["FastAPI", "Android", "SVG", "DXF", "Vastu Planning"],
+    stack: ["FastAPI", "Android", "SVG", "DXF", "Vastu"],
     links: [
-      { label: "Backend Repo", href: "https://github.com/AkshayDuggirala12/A-D-C-app" },
-      { label: "Android Repo", href: "https://github.com/AkshayDuggirala12/A-D-C-Android" },
+      { label: "Backend", href: "https://github.com/AkshayDuggirala12/A-D-C-app" },
+      { label: "Android", href: "https://github.com/AkshayDuggirala12/A-D-C-Android" },
     ],
   },
   {
@@ -36,52 +28,35 @@ const projects = [
     tag: "Own Project",
     description:
       "Created a full gym platform with FastAPI backend, Android app, JWT login, assigned workout and diet plans, weekly progress tracking, and a deployed backend on PythonAnywhere.",
-    stack: ["FastAPI", "Jetpack Compose", "JWT", "Diet Plans", "Progress Tracking"],
+    stack: ["FastAPI", "Jetpack Compose", "JWT", "Tracking"],
     links: [
-      { label: "Backend Repo", href: "https://github.com/AkshayDuggirala12/H-G" },
-      { label: "Android Repo", href: "https://github.com/AkshayDuggirala12/AH-G" },
+      { label: "Backend", href: "https://github.com/AkshayDuggirala12/H-G" },
+      { label: "Android", href: "https://github.com/AkshayDuggirala12/AH-G" },
     ],
   },
   {
     title: "Star Freight",
     tag: "Startup Job Project",
     description:
-      "Worked on a production freight management system with FastAPI backend, React web app, and Android application featuring login, freight entry, payables, settlements, mills, agents, reports, and Play Store delivery.",
-    stack: ["FastAPI", "React", "Android", "PostgreSQL", "Operations Workflow"],
+      "Worked on a production freight management system with FastAPI backend, React web app, and Android application featuring login, freight entry, payables, settlements, mills, agents, and reports.",
+    stack: ["FastAPI", "React", "Android", "PostgreSQL"],
     links: [
-      {
-        label: "Android Repo",
-        href: "https://github.com/Raja-Business-Consulting-Machines/StartFreight_android",
-      },
-      {
-        label: "Backend Repo",
-        href: "https://github.com/Raja-Business-Consulting-Machines/freight_app",
-      },
-      {
-        label: "Web Repo",
-        href: "https://github.com/Raja-Business-Consulting-Machines/freight_app_web",
-      },
-      {
-        label: "Play Store",
-        href: "https://play.google.com/store/apps/details?id=com.ssst.paddybrokerage",
-      },
+      { label: "Android", href: "https://github.com/Raja-Business-Consulting-Machines/StartFreight_android" },
+      { label: "Web", href: "https://github.com/Raja-Business-Consulting-Machines/freight_app_web" },
+      { label: "Play Store", href: "https://play.google.com/store/apps/details?id=com.ssst.paddybrokerage" },
     ],
   },
 ];
 
 const strengths = [
-  "Fast learner with a CSE and DevOps mindset",
-  "Full-stack builder across backend, web, and Android",
-  "Uses AI tools and prompt engineering to move faster",
-  "Built real products with FastAPI, React, and mobile apps",
+  "Fast learner with a CSE & DevOps mindset",
+  "Full-stack builder (Backend, Web, Android)",
+  "AI tools & prompt engineering to ship faster",
+  "Real-world product experience",
 ];
 
 function App() {
-  const [contactForm, setContactForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [contactForm, setContactForm] = useState({ name: "", email: "", message: "" });
   const [contactStatus, setContactStatus] = useState("");
 
   useEffect(() => {
@@ -102,17 +77,9 @@ function App() {
 
     fetch(`${API_BASE_URL}/api/visits/track`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-    })
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error("Failed to track visit");
-        }
-      })
-      .catch(() => null);
+    }).catch(() => null);
   }, []);
 
   function handleContactChange(event) {
@@ -127,98 +94,98 @@ function App() {
     try {
       const response = await fetch(`${API_BASE_URL}/api/contact`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(contactForm),
       });
 
-      if (!response.ok) {
-        throw new Error("Failed to send message");
-      }
+      if (!response.ok) throw new Error("Failed to send message");
 
-      setContactStatus("Message sent successfully.");
-      setContactForm({
-        name: "",
-        email: "",
-        message: "",
-      });
+      setContactStatus("Message sent successfully ✨");
+      setContactForm({ name: "", email: "", message: "" });
     } catch {
-      setContactStatus("Could not send message right now.");
+      setContactStatus("Could not send message. Please try WhatsApp!");
     }
   }
 
   return (
     <div className="page-shell">
-      <header className="hero">
-        <nav className="topbar">
-          <span className="brand">AKSHAY DUGGIRALA</span>
-          <a href="#contact" className="nav-link">
+      <nav className="topbar glass-panel">
+        <span className="brand">AKSHAY DUGGIRALA</span>
+        <div className="nav-actions">
+          <a
+            href="https://github.com/AkshayDuggirala12"
+            target="_blank"
+            rel="noreferrer"
+            className="icon-link"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/akshay-duggirala-051502248/"
+            target="_blank"
+            rel="noreferrer"
+            className="icon-link"
+          >
+            LinkedIn
+          </a>
+          <a href="#contact" className="nav-link primary-btn-small">
             Let&apos;s Connect
           </a>
-        </nav>
+        </div>
+      </nav>
 
-        <div className="hero-grid">
-          <section className="hero-copy">
-            <p className="eyebrow">Open to Software Roles</p>
-            <h1>
-              Full-stack, Android, and AI-assisted apps for real business use.
-            </h1>
+      <main>
+        <header className="hero-grid">
+          <section className="hero-copy glass-panel large-radius">
+            <div className="badge pulse-badge">Open to Software Roles</div>
+            <h1>Full-stack, Android & AI apps for real businesses.</h1>
             <p className="lead">
-              I&apos;m a Computer Science and Engineering (DevOps) graduate from
-              K L University,2025, and a full-stack developer focused
-              on web, Android, and AI-assisted applications for real business
-              needs.
+              I&apos;m a Computer Science & Engineering (DevOps) graduate from K
+              L University (2025). I build scalable backends, modern
+              frontends, and mobile experiences.
             </p>
 
             <div className="cta-row">
-              <a className="primary-btn" href="#projects">
-                View Projects
+              <a className="btn solid-btn" href="#projects">
+                Explore Work
               </a>
-              <a className="ghost-btn" href="#vision">
-                My Dream Product
+              <a className="btn glass-btn" href="#vision">
+                My Vision
               </a>
             </div>
           </section>
 
           <aside className="hero-panel">
-            <div className="stat-card accent">
+            <div className="stat-card accent-card large-radius glass-panel">
               <span className="stat-label">Hiring Focus</span>
-              <strong>Full-Stack Developer</strong>
-              <p>Backend, React, Android, AI tools, and prompt engineering.</p>
+              <strong>Full-Stack Dev</strong>
+              <p>Backend, React, Android & AI.</p>
             </div>
-
-            <div className="stat-card">
-              <span className="stat-label">Current Status</span>
-              <strong>Open To Work</strong>
-              <p>  hands-on startup project work</p>
-            </div>
-
-            <div className="stat-card compact">
-              <span className="stat-label">Contact</span>
-              <p>2100031105cseh@gmail.com</p>
-              <p>+91 9346267529</p>
+            <div className="stat-card large-radius glass-panel">
+              <span className="stat-label">Direct Contact</span>
+              <a href="mailto:2100031105cseh@gmail.com" className="contact-text">
+                2100031105cseh@gmail.com
+              </a>
+              <a href="tel:+919346267529" className="contact-text">
+                +91 9346267529
+              </a>
             </div>
           </aside>
-        </div>
-      </header>
+        </header>
 
-      <main>
-        <section className="section story" id="about">
+        <section className="section" id="about">
           <div className="section-heading">
-            <p className="eyebrow">My Story</p>
-            <h2>From campus to product building</h2>
+            <span className="eyebrow">My Edge</span>
+            <h2>From campus to production</h2>
           </div>
-          <div className="story-card">
+          <div className="story-card glass-panel large-radius">
             <p>
-              I finished engineering in 2025 and kept building through real
-              product work. My focus is learning fast, shipping useful apps,
-              using AI effectively in development, and growing into stronger
-              full-stack engineering work.
+              I build practical products across backend, web, and Android,
+              using AI to move faster and deliver real business value.
             </p>
             <div className="strength-list">
               {strengths.map((item) => (
-                <div className="strength-chip" key={item}>
+                <div className="chip glass-chip" key={item}>
                   {item}
                 </div>
               ))}
@@ -228,21 +195,23 @@ function App() {
 
         <section className="section" id="projects">
           <div className="section-heading">
-            <p className="eyebrow">Projects</p>
-            <h2>Products I have already built</h2>
+            <span className="eyebrow">Portfolio</span>
+            <h2>Products I&apos;ve Built</h2>
           </div>
           <div className="project-grid">
             {projects.map((project) => (
-              <article className="project-card" key={project.title}>
-                <p className="project-tag">{project.tag}</p>
+              <article className="project-card glass-panel medium-radius" key={project.title}>
+                <span className="project-tag">{project.tag}</span>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <div className="stack-row">
                   {project.stack.map((item) => (
-                    <span key={item}>{item}</span>
+                    <span className="chip subtle-chip" key={item}>
+                      {item}
+                    </span>
                   ))}
                 </div>
-                {project.links ? (
+                {project.links && (
                   <div className="project-links">
                     {project.links.map((link) => (
                       <a
@@ -250,110 +219,107 @@ function App() {
                         href={link.href}
                         target="_blank"
                         rel="noreferrer"
+                        className="link-pill"
                       >
-                        {link.label}
+                        {link.label} ↗
                       </a>
                     ))}
                   </div>
-                ) : null}
+                )}
               </article>
             ))}
           </div>
         </section>
 
-        <section className="section vision" id="vision">
+        <section className="section" id="vision">
           <div className="section-heading">
-            <p className="eyebrow">Future Startup Vision</p>
-            <h2>
-              A civil-tech app for small land owners, vastu planning, and
-              builder connection
-            </h2>
+            <span className="eyebrow">The Future</span>
+            <h2>Civil-Tech Ecosystem</h2>
           </div>
           <div className="vision-layout">
-            <div className="vision-card large">
-              <img src={visionImage} alt="Civil-tech app concept for land scanning and builder connection" />
-              <div className="vision-image-copy">
-                <p className="vision-image-tag">Ongoing Product Vision</p>
-                <p>
-                  Scan land, generate a vastu-aware plan, and connect nearby
-                  builders through one product flow.
-                </p>
+            <div className="vision-card large image-card large-radius glass-panel">
+              <img src={visionImage} alt="Civil-tech app concept" />
+              <div className="image-overlay glass-panel">
+                <span className="vision-image-tag">Product Vision</span>
+                <p>Scan land, generate vastu plans, and connect builders seamlessly.</p>
               </div>
             </div>
-            <div className="vision-card">
-              <span className="vision-number">01</span>
-              <h3>Scan the land</h3>
-              <p>Capture real measurements and layout from the site.</p>
+            <div className="vision-card glass-panel medium-radius">
+              <div className="icon-circle">1</div>
+              <h3>Scan Land</h3>
+              <p>Capture site measurements.</p>
             </div>
-            <div className="vision-card">
-              <span className="vision-number">02</span>
-              <h3>Generate the plan</h3>
-              <p>Create a smarter house plan with vastu-aware guidance.</p>
+            <div className="vision-card glass-panel medium-radius">
+              <div className="icon-circle">2</div>
+              <h3>AI Vastu</h3>
+              <p>Smart floor plan generation.</p>
             </div>
-            <div className="vision-card">
-              <span className="vision-number">03</span>
-              <h3>Connect execution</h3>
-              <p>Link users to nearby builders and move the project forward.</p>
+            <div className="vision-card glass-panel medium-radius">
+              <div className="icon-circle">3</div>
+              <h3>Execution</h3>
+              <p>Match with verified local builders.</p>
             </div>
           </div>
         </section>
 
-        <section className="section contact-section" id="contact">
-          <div className="section-heading">
-            <p className="eyebrow">Contact</p>
-            <h2>Build with a developer who ships across backend, mobile, and AI</h2>
-          </div>
-          <div className="contact-card">
-            <div className="contact-layout">
-              <div className="contact-copy">
-                <p>
-                  This portfolio is connected to a backend. If you want to talk
-                  about hiring, freelance work, or building a product, send a
-                  message directly here.
-                </p>
-                <div className="contact-direct">
-                  <a href="mailto:2100031105cseh@gmail.com">2100031105cseh@gmail.com</a>
-                  <a href="tel:+919346267529">+91 9346267529</a>
-                  <a href="https://wa.me/919346267529" target="_blank" rel="noreferrer">
-                    WhatsApp Chat
-                  </a>
-                </div>
-                <p className="contact-note">
-                  Verified from your code: FastAPI backends, React frontend,
-                  Android apps, and deployed APIs.
-                </p>
+        <section className="section" id="contact">
+          <div className="contact-grid">
+            <div className="contact-info large-radius">
+              <h2>Open to roles, freelance work, and product conversations.</h2>
+              <p>
+                Whether it&apos;s a hiring conversation, freelance gig, or
+                architecture chat, my inbox is open.
+              </p>
+              <div className="contact-links">
+                <a
+                  href="https://wa.me/919346267529"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn solid-btn whatsapp"
+                >
+                  Chat on WhatsApp
+                </a>
               </div>
+            </div>
 
-              <form className="contact-form" onSubmit={handleContactSubmit}>
+            <form className="contact-form glass-panel large-radius" onSubmit={handleContactSubmit}>
+              <div className="input-group">
+                <label>Name</label>
                 <input
                   name="name"
-                  placeholder="Your name"
+                  placeholder="John Doe"
                   value={contactForm.name}
                   onChange={handleContactChange}
                   required
                 />
+              </div>
+              <div className="input-group">
+                <label>Email</label>
                 <input
                   name="email"
                   type="email"
-                  placeholder="Your email"
+                  placeholder="john@example.com"
                   value={contactForm.email}
                   onChange={handleContactChange}
                   required
                 />
+              </div>
+              <div className="input-group">
+                <label>Message</label>
                 <textarea
                   name="message"
-                  placeholder="Tell me about the role or project"
+                  placeholder="How can we work together?"
                   value={contactForm.message}
                   onChange={handleContactChange}
-                  rows="5"
+                  rows="4"
                   required
                 />
-                <button className="primary-btn submit-btn" type="submit">
-                  Send Message
-                </button>
-                <p className="form-status">{contactStatus}</p>
-              </form>
-            </div>
+              </div>
+              <button className="btn solid-btn submit-btn" type="submit">
+                Send Message ↗
+              </button>
+              {contactStatus && <p className="form-status">{contactStatus}</p>}
+            </form>
           </div>
         </section>
       </main>
